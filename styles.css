@@ -224,64 +224,37 @@ p strong {
     z-index: -1;
 }
 
-/* 3D Book Effect */
-.book-3d-wrapper {
-    perspective: 1200px;
+/* Digital Product Tile Effect */
+.product-tile-wrapper {
+    perspective: 1000px;
     display: inline-flex;
     justify-content: center;
     align-items: center;
     margin: 2rem 0;
+    width: 100%;
 }
 
-.book-3d {
+.product-tile {
     position: relative;
-    transform-style: preserve-3d;
-    transform: rotateY(-20deg) rotateX(5deg);
-    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border-radius: 16px;
+    padding: 0;
+    background: #ffffff;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.06), 0 5px 15px rgba(0,0,0,0.03), 0 0 0 1px rgba(0,0,0,0.03);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease;
+    display: flex;
 }
 
-.book-3d:hover {
-    transform: rotateY(-5deg) rotateX(2deg) translateY(-10px);
+.product-tile:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(49, 151, 149, 0.12), 0 10px 20px rgba(0,0,0,0.04), 0 0 0 1px rgba(49, 151, 149, 0.1);
 }
 
-.book-3d img {
-    border-radius: 4px 10px 10px 4px;
-    box-shadow: -15px 20px 40px rgba(0,0,0,0.2), inset 4px 0 10px rgba(255,255,255,0.3);
-    position: relative;
-    z-index: 3;
+.product-tile img {
+    border-radius: 16px;
     width: 100%;
     display: block;
-}
-
-.book-3d::before {
-    /* Book spine */
-    content: '';
-    position: absolute;
-    top: 1%;
-    left: -28px;
-    width: 30px;
-    height: 98%;
-    background: linear-gradient(to right, #2c7a7b, #319795);
-    transform: rotateY(90deg);
-    transform-origin: right;
-    border-radius: 4px 0 0 4px;
-    box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+    position: relative;
     z-index: 2;
-}
-
-.book-3d::after {
-    /* Book pages */
-    content: '';
-    position: absolute;
-    top: 2%;
-    right: -20px;
-    width: 20px;
-    height: 96%;
-    background: repeating-linear-gradient(to right, #f7fafc, #edf2f7 1px, #f7fafc 2px);
-    transform: rotateY(90deg);
-    transform-origin: left;
-    box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
-    z-index: 1;
 }
 
 /* Specific Sizes */
@@ -302,7 +275,7 @@ p strong {
     max-width: 380px;
     aspect-ratio: 4/5;
     border-radius: 20px;
-    box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.03);
     position: relative;
     z-index: 2;
 }
@@ -548,17 +521,19 @@ p strong {
     justify-content: center;
     align-items: center;
     position: relative;
-    padding: 2rem 0;
+    padding: 3rem 0;
 }
 
 .graphic-ring {
     position: relative;
     width: 100%;
-    max-width: 450px;
+    max-width: 300px;
+    margin: 4rem auto;
     aspect-ratio: 1/1;
     display: flex;
     justify-content: center;
     align-items: center;
+    border-radius: 50%;
 }
 
 .ring-img {
@@ -566,20 +541,22 @@ p strong {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    animation: rotateSlow 60s linear infinite;
-    opacity: 0.7;
+    animation: rotateSlow 75s linear infinite;
+    opacity: 0.65;
+    mix-blend-mode: multiply;
+    border-radius: 50%;
+    -webkit-mask-image: radial-gradient(circle closest-side, black 95%, transparent 100%);
+    mask-image: radial-gradient(circle closest-side, black 95%, transparent 100%);
 }
 
 .book-in-ring {
     position: relative;
     z-index: 2;
-    width: 55%;
+    width: 60%;
 }
 
 .book-cover-ring {
     width: 100%;
-    border-radius: 4px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
 }
 
 @keyframes rotateSlow {
@@ -610,10 +587,6 @@ p strong {
 
 .product-book {
     margin: 0;
-}
-
-.product-book .book-3d img {
-    box-shadow: -20px 30px 50px rgba(0,0,0,0.15);
 }
 
 .product-details-side {
@@ -647,11 +620,12 @@ p strong {
 }
 
 .product-price {
-    font-size: 3rem;
-    font-weight: 700;
+    font-size: 3.5rem;
+    font-weight: 800;
     font-family: var(--font-heading);
-    color: var(--color-text-main);
-    margin-bottom: 2rem;
+    color: var(--color-primary-hover);
+    margin-bottom: 2.5rem;
+    letter-spacing: -1px;
 }
 
 .product-btn {
